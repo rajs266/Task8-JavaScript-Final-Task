@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-KART WEBSITE</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>🛍️ E-KART</h1>
+
+        <div class="top-nav">
+            <input type="text" id="find-input" placeholder="🔍 Search products..." onkeyup="filterNow()">
+            
+            <select id="cat-list" onchange="filterNow()">
+                <option value="all">All Categories</option>
+                <option value="men's clothing">Men's Clothing</option>
+                <option value="women's clothing">Women's Clothing</option>
+                <option value="electronics">Electronics</option>
+                <option value="jewelery">Jewelry</option>
+            </select>
+
+            <div class="sort-area">
+                <button class="btn-sort" onclick="sortItems(1)">Low Price</button>
+                <button class="btn-sort" onclick="sortItems(2)">High Price</button>
+            </div>
+
+            <a href="#cart-view" class="cart-pill">
+                🛒 Cart: <span id="cart-count">0</span>
+            </a>
+        </div>
+
+        <div id="loader">Loading...</div>
+        <div id="error-msg" style="display:none;">Error! Failed to load data.</div>
+
+        <div id="products-box" class="grid"></div>
+
+        <div id="cart-view" class="cart-container">
+            <p class="cart-title">Your Shopping Basket</p>
+            <div id="cart-items"></div>
+            <hr>
+            <div class="total-box">
+                Total: <span id="final-total">$0.00</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+</html>
